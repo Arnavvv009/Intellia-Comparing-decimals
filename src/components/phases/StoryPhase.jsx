@@ -1203,6 +1203,7 @@ const slidesData = [
     body: `Mia jumped 3.45 m and Zoe jumped 3.5 m. Mia thinks she jumped further because "45 is bigger than 5" — but is she right? Deci says every decimal comparison starts by lining up the decimal points carefully!`,
     fact: "Careful! More digits after the point does NOT always mean a bigger number.",
     nudge: "Let's find out how to compare decimals the correct way!",
+    image: '/story_slides/slide1.png',
     Illustration: Slide1Illustration,
   },
   {
@@ -1210,6 +1211,7 @@ const slidesData = [
     body: "Every decimal has place values: the whole number, then tenths, hundredths, and thousandths after the decimal point. In 3.452, the 3 is the whole number, 4 is tenths, 5 is hundredths, and 2 is thousandths.",
     fact: "Whole Number → Tenths → Hundredths → Thousandths",
     nudge: "Each place value is worth 10 times less than the one before it!",
+    image: '/story_slides/slide2.png',
     Illustration: Slide2Illustration,
   },
   {
@@ -1217,6 +1219,7 @@ const slidesData = [
     body: "To compare 3.45 and 3.50: first compare the whole numbers (3 = 3, a tie!). Since they're tied, compare the tenths next (4 vs 5) — 5 is bigger, so 3.50 wins! We only move to the next place value when there's a tie.",
     fact: "Compare left to right — stop as soon as you find a difference!",
     nudge: "3.50 m beats 3.45 m — Zoe jumped further after all!",
+    image: '/story_slides/slide3.png',
     Illustration: Slide3Illustration,
   },
   {
@@ -1224,6 +1227,7 @@ const slidesData = [
     body: "The same idea helps us order many decimals at once — like ranking race times from fastest to slowest. Decimals appear everywhere: money, race times, measurements, and weights all use place value to show precision.",
     fact: "Smallest time wins a race; ordering decimals uses the same place-value rules.",
     nudge: "Now you know all 4 place values — let's go practise comparing!",
+    image: '/story_slides/slide4.png',
     Illustration: Slide4Illustration,
   },
 ];
@@ -1252,48 +1256,244 @@ export default function StoryPhase({ onNext, speak }) {
   const CurrentIllustration = currentSlide.Illustration;
 
   return (
-    <div style={{ width: '100%' }}>
-      <div className="story-header">
-        <span>Slide {slideIdx + 1} of 4</span>
-        <div className="story-dots">
-          {slidesData.map((_, idx) => (
-            <div key={idx} className={`story-dot ${idx === slideIdx ? 'story-dot--active' : ''}`} />
-          ))}
+    <div style={{
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      justify: 'center',
+      alignItems: 'center',
+      alignSelf: 'stretch',
+      padding: '10px 0',
+      boxSizing: 'border-box'
+    }}>
+
+      {/* Top Progress Track Bar */}
+      <div style={{ width: '100%', maxWidth: '900px', display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '12px' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', width: '100%', color: 'rgba(255,255,255,0.75)', fontSize: '15px', fontWeight: '800' }}>
+          {slideIdx + 1} / {slidesData.length}
         </div>
-        <span>{pct}%</span>
+        <div style={{ width: '100%', height: '8px', backgroundColor: 'rgba(255, 255, 255, 0.12)', borderRadius: '999px', overflow: 'hidden', position: 'relative' }}>
+          <div style={{
+            height: '100%',
+            width: `${pct}%`,
+            background: 'linear-gradient(90deg, #ffc82c 0%, #ff9800 100%)',
+            borderRadius: '999px',
+            transition: 'width 0.4s ease'
+          }} />
+        </div>
       </div>
 
-      <div className="progress-track">
-        <div className="progress-fill" style={{ width: `${pct}%` }} />
-      </div>
-
-      <div className="main-card" style={{ paddingBottom: '32px' }}>
-        <div className="story-img-bleed">
-          <CurrentIllustration />
+      {/* Main Story Card (Side-by-Side 50/50 Layout) */}
+      <div style={{
+        width: '100%',
+        maxWidth: '900px',
+        height: '400px',
+        backgroundColor: 'rgba(28, 18, 58, 0.75)',
+        border: '1.5px solid rgba(255, 255, 255, 0.14)',
+        borderRadius: '24px',
+        display: 'flex',
+        flexDirection: 'row',
+        overflow: 'hidden',
+        boxShadow: '0 16px 40px rgba(0, 0, 0, 0.35)',
+        backdropFilter: 'blur(16px)'
+      }}>
+        {/* Left Column: HD Illustration Bleed */}
+        <div style={{
+          width: '48%',
+          height: '100%',
+          position: 'relative',
+          backgroundColor: '#150c30',
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center'
+        }}>
+          {currentSlide.image ? (
+            <img
+              src={currentSlide.image}
+              alt={currentSlide.title}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+          ) : (
+            <CurrentIllustration />
+          )}
         </div>
-        <div className="story-content-section">
-          <h2 className="story-title">{currentSlide.title}</h2>
-          <p className="story-body">{currentSlide.body}</p>
-          <div className="hint-fact-pill" style={{ alignSelf: 'flex-start' }}>
-            ✨ {currentSlide.fact} ✨
+
+        {/* Right Column: Story Text Content */}
+        <div style={{
+          width: '52%',
+          padding: '26px 32px',
+          display: 'flex',
+          flexDirection: 'column',
+          justify: 'space-between',
+          alignItems: 'flex-start',
+          textAlign: 'left'
+        }}>
+          <div>
+            {/* Slide Title */}
+            <h2 style={{
+              fontSize: '26px',
+              fontWeight: '900',
+              color: '#ffbe1a',
+              margin: '0 0 10px 0',
+              letterSpacing: '-0.3px',
+              lineHeight: '1.2'
+            }}>
+              {currentSlide.title}
+            </h2>
+
+            {/* Slide Body Text */}
+            <p style={{
+              fontSize: '17px',
+              fontWeight: '700',
+              lineHeight: '1.5',
+              color: 'rgba(255, 255, 255, 0.92)',
+              margin: '0 0 14px 0'
+            }}>
+              {currentSlide.body}
+            </p>
+
+            {/* Highlight Quote Pill */}
+            <div style={{
+              backgroundColor: 'rgba(255, 190, 26, 0.12)',
+              border: '1.5px solid rgba(255, 190, 26, 0.4)',
+              borderRadius: '14px',
+              padding: '11px 18px',
+              color: '#ffbe1a',
+              fontSize: '15.5px',
+              fontWeight: '900',
+              width: '100%',
+              textAlign: 'center',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
+            }}>
+              ✨ "{currentSlide.fact}" ✨
+            </div>
           </div>
-          <Mascot mood="idle" bubble={currentSlide.nudge} />
+
+          {/* Mascot & Speech Nudge */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            marginTop: '10px',
+            width: '100%'
+          }}>
+            <div style={{
+              width: '46px',
+              height: '46px',
+              borderRadius: '50%',
+              backgroundColor: '#ff9800',
+              border: '2px solid #ffffff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '24px',
+              flexShrink: 0,
+              boxShadow: '0 4px 12px rgba(255, 152, 0, 0.4)'
+            }}>
+              🤖
+            </div>
+            <div style={{
+              backgroundColor: '#ffffff',
+              color: '#1a0c36',
+              padding: '10px 18px',
+              borderRadius: '14px',
+              fontWeight: '800',
+              fontSize: '14.5px',
+              position: 'relative',
+              boxShadow: '0 4px 14px rgba(0, 0, 0, 0.2)'
+            }}>
+              <div style={{
+                position: 'absolute',
+                left: '-8px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                width: 0,
+                height: 0,
+                borderTop: '5px solid transparent',
+                borderBottom: '5px solid transparent',
+                borderRight: '8px solid #ffffff'
+              }} />
+              {currentSlide.nudge}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px' }}>
+      {/* Bottom Navigation & Dots Control Bar */}
+      <div style={{
+        width: '100%',
+        maxWidth: '900px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginTop: '14px',
+        padding: '0 4px',
+        boxSizing: 'border-box'
+      }}>
+        {/* Back Button */}
         <button
-          className="btn-nav-outline"
           onClick={handlePrev}
           disabled={slideIdx === 0}
-          style={{ opacity: slideIdx === 0 ? 0.5 : 1 }}
+          style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.08)',
+            border: '1.5px solid rgba(255, 255, 255, 0.15)',
+            borderRadius: '999px',
+            color: '#ffffff',
+            padding: '10px 24px',
+            fontSize: '15px',
+            fontWeight: '800',
+            cursor: slideIdx === 0 ? 'not-allowed' : 'pointer',
+            opacity: slideIdx === 0 ? 0.4 : 1,
+            transition: 'all 0.2s ease'
+          }}
         >
-          ← Previous
+          ← Back
         </button>
-        <button className="btn-nav-outline" onClick={handleNext}>
-          {slideIdx < slidesData.length - 1 ? 'Next ➔' : 'Go to Practice ➔'}
+
+        {/* Pagination Dots */}
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          {slidesData.map((_, idx) => (
+            <div
+              key={idx}
+              onClick={() => setSlideIdx(idx)}
+              style={{
+                width: idx === slideIdx ? '22px' : '10px',
+                height: '10px',
+                borderRadius: '999px',
+                backgroundColor: idx === slideIdx ? '#ffbe1a' : 'rgba(255, 255, 255, 0.25)',
+                cursor: 'pointer',
+                transition: 'all 0.3s ease'
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Next Button */}
+        <button
+          onClick={handleNext}
+          style={{
+            backgroundColor: '#ffbe1a',
+            border: 'none',
+            borderRadius: '999px',
+            color: '#1a0c36',
+            padding: '10px 26px',
+            fontSize: '15px',
+            fontWeight: '900',
+            cursor: 'pointer',
+            boxShadow: '0 4px 16px rgba(255, 190, 26, 0.4)',
+            transition: 'all 0.2s ease',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px'
+          }}
+        >
+          Next →
         </button>
       </div>
+
     </div>
   );
 }
+

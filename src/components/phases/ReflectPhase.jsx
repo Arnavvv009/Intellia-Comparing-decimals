@@ -70,45 +70,45 @@ export default function ReflectPhase({
   const worldsCompleted = worldScores.filter(score => score !== null).length;
 
   return (
-    <div className="main-card" style={{ minHeight: '520px' }}>
-      <Mascot mood="excited" bubble="Amazing work! Let's reflect a little! 📋" />
+    <div className="main-card" style={{ flex: 1, padding: '18px 24px', justifyContent: 'space-between', overflow: 'hidden' }}>
+      <Mascot mood="excited" bubble="Amazing work! Let's reflect on what you learned today! 📋" />
 
-      <h2 style={{ color: 'var(--accent-gold)', fontSize: '28px', fontWeight: 'bold', textAlign: 'center', marginBottom: '24px' }}>
-        Your Performance!
+      <h2 style={{ color: 'var(--accent-gold)', fontSize: '32px', fontWeight: '900', textAlign: 'center', margin: '4px 0 16px 0' }}>
+        Your Learning Performance!
       </h2>
 
-      <div className="results-stats-row" style={{ marginBottom: '32px' }}>
+      <div className="results-stats-row" style={{ marginBottom: '16px' }}>
         <div className="results-stat-card">
-          <div style={{ fontSize: '32px', marginBottom: '4px' }}>⭐</div>
-          <div className="results-stat-val">{totalStarsEarned}</div>
-          <div className="results-stat-label">Total Stars</div>
+          <div style={{ fontSize: '32px', marginBottom: '2px' }}>⭐</div>
+          <div className="results-stat-val" style={{ fontSize: '30px', fontWeight: '900' }}>{totalStarsEarned}</div>
+          <div className="results-stat-label" style={{ fontSize: '15px', fontWeight: '900' }}>Total Stars</div>
         </div>
         <div className="results-stat-card">
-          <div style={{ fontSize: '32px', marginBottom: '4px' }}>✅</div>
-          <div className="results-stat-val">{correctAnswers}</div>
-          <div className="results-stat-label">Correct Answers</div>
+          <div style={{ fontSize: '32px', marginBottom: '2px' }}>✅</div>
+          <div className="results-stat-val" style={{ fontSize: '30px', fontWeight: '900' }}>{correctAnswers}</div>
+          <div className="results-stat-label" style={{ fontSize: '15px', fontWeight: '900' }}>Correct Answers</div>
         </div>
         <div className="results-stat-card">
-          <div style={{ fontSize: '32px', marginBottom: '4px' }}>🌍</div>
-          <div className="results-stat-val">{worldsCompleted}/10</div>
-          <div className="results-stat-label">Worlds Completed</div>
+          <div style={{ fontSize: '32px', marginBottom: '2px' }}>🌍</div>
+          <div className="results-stat-val" style={{ fontSize: '30px', fontWeight: '900' }}>{worldsCompleted}/10</div>
+          <div className="results-stat-label" style={{ fontSize: '15px', fontWeight: '900' }}>Worlds Completed</div>
         </div>
       </div>
 
-      <div style={{ marginBottom: '32px' }}>
-        <h3 style={{ color: 'var(--text-primary)', marginBottom: '16px', fontSize: '18px', textAlign: 'center' }}>
-          World Progress
+      <div style={{ marginBottom: '14px' }}>
+        <h3 style={{ color: '#ffffff', marginBottom: '10px', fontSize: '22px', fontWeight: '900', textAlign: 'center' }}>
+          World Progress Map
         </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '8px', justifyContent: 'center', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '8px', justifyContent: 'center', maxWidth: '640px', marginLeft: 'auto', marginRight: 'auto' }}>
           {WORLD_DATA.map((world, idx) => {
             const stars = getStarRating(worldScores[idx]);
             const completed = worldScores[idx] !== null;
             return (
-              <div key={idx} style={{ background: completed ? 'rgba(255, 190, 26, 0.15)' : 'rgba(255, 255, 255, 0.05)', borderRadius: '8px', padding: '8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                <span style={{ fontSize: '20px' }}>{world.emoji}</span>
+              <div key={idx} style={{ background: completed ? 'rgba(255, 190, 26, 0.2)' : 'rgba(255, 255, 255, 0.05)', borderRadius: '10px', padding: '6px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', border: completed ? '1.5px solid #ffbe1a' : '1px solid rgba(255,255,255,0.08)' }}>
+                <span style={{ fontSize: '22px' }}>{world.emoji}</span>
                 <div style={{ display: 'flex', gap: '2px' }}>
                   {[0, 1, 2].map(i => (
-                    <span key={i} style={{ fontSize: '10px', opacity: i < stars ? 1 : 0.2 }}>☆</span>
+                    <span key={i} style={{ fontSize: '14px', opacity: i < stars ? 1 : 0.2, color: 'var(--accent-gold)' }}>★</span>
                   ))}
                 </div>
               </div>
@@ -118,14 +118,14 @@ export default function ReflectPhase({
       </div>
 
       {unlockedBadges.length > 0 && (
-        <div style={{ marginBottom: '32px' }}>
-          <h3 style={{ color: 'var(--text-primary)', marginBottom: '16px', fontSize: '18px', textAlign: 'center' }}>
+        <div style={{ marginBottom: '14px' }}>
+          <h3 style={{ color: '#ffffff', marginBottom: '8px', fontSize: '20px', fontWeight: '900', textAlign: 'center' }}>
             Badges Earned
           </h3>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
             {unlockedBadges.map((id) => (
-              <div key={id} style={{ background: 'rgba(255, 190, 26, 0.12)', border: '1px solid rgba(255, 190, 26, 0.3)', borderRadius: '12px', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: '700', color: 'var(--accent-gold)' }}>
-                <span style={{ fontSize: '18px' }}>{getBadgeIcon(id)}</span>
+              <div key={id} style={{ background: 'rgba(255, 190, 26, 0.15)', border: '1.5px solid rgba(255, 190, 26, 0.5)', borderRadius: '12px', padding: '7px 16px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '16px', fontWeight: '900', color: 'var(--accent-gold)' }}>
+                <span style={{ fontSize: '22px' }}>{getBadgeIcon(id)}</span>
                 {getBadgeLabel(id)}
               </div>
             ))}
@@ -133,21 +133,22 @@ export default function ReflectPhase({
         </div>
       )}
 
-      <div style={{ textAlign: 'center' }}>
-        <h3 style={{ color: 'var(--accent-gold)', fontSize: '20px', fontWeight: 'bold', marginBottom: '8px' }}>
+      <div style={{ textAlign: 'center', background: 'rgba(14, 7, 36, 0.6)', borderRadius: '14px', padding: '14px 20px', border: '1.5px solid rgba(255, 190, 26, 0.25)' }}>
+        <h3 style={{ color: 'var(--accent-gold)', fontSize: '24px', fontWeight: '900', marginBottom: '6px' }}>
           Time to Reflect!
         </h3>
-        <p style={{ color: 'var(--text-muted-lavender)', fontSize: '14px', marginBottom: '16px' }}>
+        <p style={{ color: '#ffffff', fontSize: '18px', fontWeight: '900', marginBottom: '8px' }}>
           {REFLECTION_PROMPTS[0]}
         </p>
-        <div style={{ background: 'rgba(255, 255, 255, 0.05)', borderRadius: '8px', padding: '16px', color: 'var(--text-muted-lavender)', fontSize: '13px' }}>
-          I could compare decimals when checking who ran faster in a race, or who jumped further in a long jump — even a tiny difference in the hundredths or thousandths place can decide the winner!
+        <div style={{ background: 'rgba(255, 255, 255, 0.05)', borderRadius: '10px', padding: '12px 16px', color: 'rgba(255, 255, 255, 0.95)', fontSize: '16px', fontWeight: '800', lineHeight: '1.5' }}>
+          I can compare decimals when checking who ran faster in a 100m sprint, or comparing test scores — even a tiny difference in the hundredths or thousandths place shows who came first!
         </div>
       </div>
 
-      <button className="btn-nav-outline" onClick={onReset} style={{ marginTop: '24px', padding: '10px 24px', fontSize: '14px', alignSelf: 'center' }}>
+      <button className="btn-nav-outline" onClick={onReset} style={{ marginTop: '10px', padding: '14px 36px', fontSize: '18px', fontWeight: '900', alignSelf: 'center' }}>
         🔄 Start a New Journey
       </button>
     </div>
   );
 }
+

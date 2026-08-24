@@ -925,48 +925,50 @@ export default function SimulatePhase({ onNext, playSound, speak }) {
   ];
 
   return (
-    <div style={{ width: '100%' }}>
-      <div className="simulate-header">
-        <h2 className="simulate-heading">✏️ Simulate</h2>
-        <p className="simulate-sub">Explore, build, compare and order — hands-on!</p>
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <div className="simulate-header" style={{ marginBottom: '8px' }}>
+        <h2 className="simulate-heading" style={{ fontSize: '26px', fontWeight: '900', color: 'var(--accent-gold)' }}>✏️ Simulate</h2>
+        <p className="simulate-sub" style={{ fontSize: '16.5px', fontWeight: '800', color: 'var(--text-muted-lavender)' }}>Explore, build, compare and order — hands-on!</p>
       </div>
 
-      <div className="simulate-tabs">
+      <div className="simulate-tabs" style={{ marginBottom: '8px' }}>
         {TABS.map(tab => (
           <div key={tab.id}
             className={`sim-tab ${station === tab.id ? 'sim-tab--active' : ''}`}
             onClick={() => setStation(tab.id)}>
-            <div className="sim-tab-badge" style={{ backgroundColor: tab.color }}>{tab.badge}</div>
-            <span style={{ fontSize: '13px', fontWeight: '700' }}>{tab.label}</span>
-            {completedStations[tab.id] && <span style={{ color: 'var(--accent-success-green)' }}>✓</span>}
+            <div className="sim-tab-badge" style={{ backgroundColor: tab.color, fontSize: '13px', fontWeight: '900' }}>{tab.badge}</div>
+            <span style={{ fontSize: '15.5px', fontWeight: '900' }}>{tab.label}</span>
+            {completedStations[tab.id] && <span style={{ color: 'var(--accent-success-green)', fontWeight: '900' }}>✓</span>}
           </div>
         ))}
       </div>
 
-      <div className="main-card" style={{ minHeight: '520px' }}>
+      <div className="main-card" style={{ flex: 1, padding: '16px 20px', justifyContent: 'space-between', overflow: 'hidden' }}>
         {station === 0 && <StationA playSound={playSound} speak={speak} onComplete={() => markDone(0)} />}
         {station === 1 && <StationB playSound={playSound} speak={speak} onComplete={() => markDone(1)} />}
         {station === 2 && <StationC playSound={playSound} speak={speak} onComplete={() => markDone(2)} />}
         {station === 3 && <StationD playSound={playSound} speak={speak} onComplete={() => markDone(3)} />}
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '16px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '10px' }}>
         <button className="btn-nav-outline"
           onClick={() => { if (station > 0) setStation(p => p - 1); }}
-          disabled={station === 0}>
+          disabled={station === 0}
+          style={{ fontSize: '17px', fontWeight: '900', opacity: station === 0 ? 0.4 : 1 }}>
           🠔 Previous Station
         </button>
 
         {station < 3 ? (
-          <button className="btn-nav-outline" onClick={() => setStation(p => p + 1)}>
+          <button className="btn-nav-outline" onClick={() => setStation(p => p + 1)} style={{ fontSize: '17px', fontWeight: '900' }}>
             Next Station ➔
           </button>
         ) : (
-          <button className="btn-gold" onClick={onNext} style={{ padding: '12px 28px', fontSize: '15px' }}>
-            Begin Challenge Game! ➔
+          <button className="btn-gold" onClick={onNext} style={{ padding: '14px 32px', fontSize: '18px', fontWeight: '900' }}>
+            Go to Practice Phase! ➔
           </button>
         )}
       </div>
     </div>
   );
 }
+

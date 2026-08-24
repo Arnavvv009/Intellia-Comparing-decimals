@@ -233,68 +233,66 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* Home button (except intro) */}
+      {/* Header bar (Navbar + Mute button) - hidden in intro phase */}
       {phase !== 'intro' && (
-        <button className="home-btn" onClick={() => setPhase('intro')}>
-          🏠 Home
-        </button>
-      )}
+        <div className="header-nav-row">
+          <button className="home-btn" onClick={() => setPhase('intro')} title="Return to Intro Screen">
+            🏠 Home
+          </button>
 
-      {/* Phase Tracker (except intro) */}
-      {phase !== 'intro' && (
-        <div className="top-nav">
-          {[
-            { id: 'wonder', num: '01', emoji: '🔍', label: 'Wonder' },
-            { id: 'story', num: '02', emoji: '📖', label: 'Story' },
-            { id: 'simulate', num: '03', emoji: '✏️', label: 'Simulate' },
-            { id: 'play', num: '04', emoji: '🎮', label: 'Play' },
-            { id: 'reflect', num: '05', emoji: '📋', label: 'Reflect' }
-          ].map((item) => {
-            const isActive = phase === item.id;
-            const isCompleted = phaseComplete[item.id];
+          <div className="top-nav">
+            {[
+              { id: 'wonder', num: '01', emoji: '🔍', label: 'Wonder' },
+              { id: 'story', num: '02', emoji: '📖', label: 'Story' },
+              { id: 'simulate', num: '03', emoji: '✏️', label: 'Simulate' },
+              { id: 'play', num: '04', emoji: '🎮', label: 'Practice' },
+              { id: 'reflect', num: '05', emoji: '📋', label: 'Reflect' }
+            ].map((item) => {
+              const isActive = phase === item.id;
+              const isCompleted = phaseComplete[item.id];
 
-            let segmentClass = "nav-segment";
-            if (isActive) segmentClass += " nav-segment--active";
-            if (isCompleted) segmentClass += " nav-segment--completed";
+              let segmentClass = "nav-segment";
+              if (isActive) segmentClass += " nav-segment--active";
+              if (isCompleted) segmentClass += " nav-segment--completed";
 
-            return (
-              <div
-                key={item.id}
-                className={segmentClass}
-                onClick={() => handleNavClick(item.id)}
-                style={{ cursor: 'pointer' }}
-              >
-                <span>{item.num}</span>
-                <span>{item.emoji}</span>
-                <span>{item.label}</span>
-                {isCompleted && <span>✓</span>}
-              </div>
-            );
-          })}
+              return (
+                <div
+                  key={item.id}
+                  className={segmentClass}
+                  onClick={() => handleNavClick(item.id)}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <span className="nav-num">{item.num}</span>
+                  <span className="nav-emoji">{item.emoji}</span>
+                  <span className="nav-label">{item.label}</span>
+                  {isCompleted && <span className="nav-check">✓</span>}
+                </div>
+              );
+            })}
+          </div>
+
+          <button
+            className="top-mute-btn"
+            onClick={() => {
+              if (audioEnabled) {
+                stopNarration();
+              }
+              setAudioEnabled(prev => !prev);
+              if (!audioEnabled) {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                ctx.resume();
+              }
+            }}
+            title={audioEnabled ? "Mute Sound & Speech Narration" : "Enable Sound & Speech Narration"}
+          >
+            {audioEnabled ? '🔊' : '🔇'}
+          </button>
         </div>
       )}
 
       {/* Main active view */}
       {renderPhaseComponent()}
-
-      {/* Fixed bottom FAB audio toggle */}
-      <button
-        className="audio-fab"
-        onClick={() => {
-          if (audioEnabled) {
-            stopNarration();
-          }
-          setAudioEnabled(prev => !prev);
-          if (!audioEnabled) {
-            // briefly test context
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            ctx.resume();
-          }
-        }}
-        title="Toggle Sound & Speech Narration"
-      >
-        {audioEnabled ? '🔊' : '🔇'}
-      </button>
     </div>
   );
 }
+
