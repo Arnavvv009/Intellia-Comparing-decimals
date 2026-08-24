@@ -157,9 +157,12 @@ export default function BarGraph3D({
     ];
 
     const faceDefs = [
-      { idx: [0, 1, 2, 3], shift: 14, name: 'front' },
+      { idx: [0, 1, 2, 3], shift: 16, name: 'front' },
       { idx: [1, 5, 6, 2], shift: -8, name: 'right' },
-      { idx: [3, 2, 6, 7], shift: 26, name: 'top' },
+      { idx: [4, 0, 3, 7], shift: -12, name: 'left' },
+      { idx: [3, 2, 6, 7], shift: 28, name: 'top' },
+      { idx: [5, 4, 7, 6], shift: 5, name: 'back' },
+      { idx: [4, 5, 1, 0], shift: -25, name: 'bottom' },
     ];
 
     const isCounted = activeTallyList.includes(i);
@@ -182,7 +185,8 @@ export default function BarGraph3D({
       polys.push({
         pts,
         fill: shadeColor(baseColor, f.shift),
-        stroke: 'rgba(0,0,0,0.25)',
+        stroke: 'rgba(255, 255, 255, 0.45)',
+        strokeW: 1.5,
         z: avgZ,
         key: `bar-${i}-${f.name}`,
         onClick: onBarClick && tallyMode === 'bars' ? () => onBarClick(i) : null,
@@ -259,8 +263,8 @@ export default function BarGraph3D({
             key={el.key}
             points={el.pts.map((p) => p.join(',')).join(' ')}
             fill={el.fill}
-            stroke={el.stroke}
-            strokeWidth="1"
+            stroke={el.stroke || 'rgba(255, 255, 255, 0.45)'}
+            strokeWidth={el.strokeW || 1.5}
             onClick={el.onClick || undefined}
             style={el.clickable ? { cursor: 'pointer' } : undefined}
           />

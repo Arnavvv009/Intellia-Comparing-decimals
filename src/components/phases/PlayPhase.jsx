@@ -214,12 +214,35 @@ export default function PlayPhase({
     const vals = currentQ.values;
     const color = WORLD_COLORS[currentQ.world % WORLD_COLORS.length];
 
-    if (vals.length <= 2) {
+    if (vals.length === 1) {
+      const v = vals[0];
+      const bd = breakdown(v);
+      const placeColors = ['#4A90D9', '#FF8A50', '#A78BFA', '#34D399'];
+      const bars = [
+        { label: PLACE_LABELS[0], value: bd.whole, color: placeColors[0] },
+        { label: PLACE_LABELS[1], value: bd.tenths, color: placeColors[1] },
+        { label: PLACE_LABELS[2], value: bd.hundredths, color: placeColors[2] },
+        { label: PLACE_LABELS[3], value: bd.thousandths, color: placeColors[3] },
+      ];
+      return (
+        <GraphRotator
+          data={bars}
+          maxScale={9}
+          scaleStep={3}
+          title={`${v}`}
+          size={195}
+          showValues
+          autoRotate={true}
+        />
+      );
+    }
+
+    if (vals.length === 2) {
       const groupColors = ['#4A90D9', '#ffbe1a'];
       const bars = [];
       vals.forEach((v, gi) => {
         const bd = breakdown(v);
-        const prefix = vals.length > 1 ? `${v} ` : '';
+        const prefix = `${v} `;
         bars.push(
           { label: `${prefix}${PLACE_LABELS[0]}`, value: bd.whole, color: groupColors[gi] },
           { label: `${prefix}${PLACE_LABELS[1]}`, value: bd.tenths, color: groupColors[gi] },
@@ -233,8 +256,9 @@ export default function PlayPhase({
           maxScale={9}
           scaleStep={3}
           title={vals.join(' vs ')}
-          size={190}
+          size={195}
           showValues
+          autoRotate={true}
         />
       );
     }
@@ -259,13 +283,13 @@ export default function PlayPhase({
     if (allCompleted) unlockBadge('decimal_master');
 
     return (
-      <div className="main-card" style={{ minHeight: '520px' }}>
-        <div className="simulate-header">
-          <h2 className="simulate-heading">🎮 Choose Your World!</h2>
-          <p className="simulate-sub">Beat each world to unlock the next. Earn stars and XP!</p>
+      <div className="main-card" style={{ flex: 1, justifyContent: 'space-between', padding: '16px 22px', overflow: 'hidden' }}>
+        <div className="simulate-header" style={{ marginBottom: '8px' }}>
+          <h2 className="simulate-heading" style={{ fontSize: '24px', fontWeight: '900', color: 'var(--accent-gold)' }}>🎮 Choose Your Practice World!</h2>
+          <p className="simulate-sub" style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-muted-lavender)' }}>Beat each world to unlock the next. Earn stars and XP!</p>
         </div>
 
-        <div className="world-select-list">
+        <div className="world-select-list" style={{ gap: '8px' }}>
           {WORLDS.map((w, idx) => {
             const unlocked = isWorldUnlocked(idx);
             const score = worldScores[idx];
@@ -275,7 +299,7 @@ export default function PlayPhase({
             else if (score >= 5) starRating = 1;
 
             return (
-              <div key={w.id} className={`world-card ${unlocked ? '' : 'world-card--locked'}`}>
+              <div key={w.id} className={`world-card ${unlocked ? '' : 'world-card--locked'}`} style={{ padding: '10px 14px' }}>
                 <div className="world-card-left">
                   {unlocked ? (
                     <div className="world-dot-icon" style={{ backgroundColor: `${w.color}20`, border: `2.5px solid ${w.color}` }}>
@@ -285,8 +309,8 @@ export default function PlayPhase({
                     <div className="world-lock-icon">🔒</div>
                   )}
                   <div className="world-info">
-                    <span className="world-name">World {w.id + 1}: {w.name}</span>
-                    <span className="world-difficulty">Focus: {w.focus} ({w.difficulty})</span>
+                    <span className="world-name" style={{ fontSize: '16px', fontWeight: '800', color: unlocked ? '#ffffff' : 'var(--text-locked-gray)' }}>World {w.id + 1}: {w.name}</span>
+                    <span className="world-difficulty" style={{ fontSize: '13px', fontWeight: '600' }}>Focus: {w.focus} ({w.difficulty})</span>
                   </div>
                 </div>
 
@@ -294,16 +318,16 @@ export default function PlayPhase({
                   {unlocked && score !== null && (
                     <div className="world-stars">
                       {Array.from({ length: 3 }).map((_, i) => (
-                        <span key={i} style={{ opacity: i < starRating ? 1 : 0.2 }}>⭐</span>
+                        <span key={i} style={{ opacity: i < starRating ? 1 : 0.2, fontSize: '16px' }}>⭐</span>
                       ))}
                     </div>
                   )}
                   {unlocked ? (
-                    <button className="btn-play-world" onClick={() => startWorld(w.id)}>
-                      {score !== null ? 'REPLAY' : 'PLAY'}
+                    <button className="btn-play-world" onClick={() => startWorld(w.id)} style={{ fontSize: '14px', fontWeight: '900', padding: '8px 18px' }}>
+                      {score !== null ? 'REPLAY' : 'PRACTICE'}
                     </button>
                   ) : (
-                    <span style={{ fontSize: '11px', fontWeight: '800', color: 'var(--text-locked-gray)' }}>LOCKED</span>
+                    <span style={{ fontSize: '12px', fontWeight: '900', color: 'var(--text-locked-gray)' }}>LOCKED</span>
                   )}
                 </div>
               </div>
@@ -311,15 +335,17 @@ export default function PlayPhase({
           })}
         </div>
 
-        <button className="btn-nav-outline" onClick={onResetWorlds} style={{ marginTop: '20px', padding: '10px 24px', fontSize: '14px', alignSelf: 'center' }}>
-          🔄 Reset Worlds
-        </button>
-
-        {worldScores[0] !== null && (
-          <button className="btn-gold" onClick={onNext} style={{ marginTop: '10px', padding: '12px 28px', fontSize: '15px', alignSelf: 'center' }}>
-            Go to Reflection ➔
+        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '10px' }}>
+          <button className="btn-nav-outline" onClick={onResetWorlds} style={{ padding: '8px 20px', fontSize: '14px', fontWeight: '800' }}>
+            🔄 Reset Worlds
           </button>
-        )}
+
+          {worldScores[0] !== null && (
+            <button className="btn-gold" onClick={onNext} style={{ padding: '10px 24px', fontSize: '15px', fontWeight: '900' }}>
+              Go to Reflection ➔
+            </button>
+          )}
+        </div>
       </div>
     );
   }
@@ -330,54 +356,54 @@ export default function PlayPhase({
   const pct = Math.round(((currQIdx + 1) / totalQ) * 100);
 
   return (
-    <div style={{ width: '100%' }}>
-      <div className="quiz-header">
-        <div className="world-pill-badge">
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+      <div className="quiz-header" style={{ marginBottom: '8px' }}>
+        <div className="world-pill-badge" style={{ fontSize: '14px', fontWeight: '800', padding: '6px 16px' }}>
           <div className="world-badge-dot" style={{ backgroundColor: WORLDS[activeWorld].color }} />
           <span>{WORLDS[activeWorld].name}</span>
         </div>
 
-        <div className="stats-hud">
-          <span className="hud-item hud-item--xp">⭐ {xp} XP</span>
-          <span className="hud-item hud-item--lives">
+        <div className="stats-hud" style={{ padding: '8px 18px', marginBottom: '8px' }}>
+          <span className="hud-item hud-item--xp" style={{ fontSize: '15px', fontWeight: '800' }}>⭐ {xp} XP</span>
+          <span className="hud-item hud-item--lives" style={{ fontSize: '15px' }}>
             {Array.from({ length: 3 }).map((_, i) => (
               <span key={i} style={{ opacity: i < lives ? 1 : 0.2 }}>❤️</span>
             ))}
           </span>
-          <span className="hud-item hud-item--streak">🔥 {streak}x Streak</span>
+          <span className="hud-item hud-item--streak" style={{ fontSize: '15px', fontWeight: '800' }}>🔥 {streak}x Streak</span>
         </div>
 
-        <div className="progress-row">
+        <div className="progress-row" style={{ fontSize: '13px', fontWeight: '800' }}>
           <span>Question {currQIdx + 1}/{totalQ}</span>
           <span>{pct}%</span>
         </div>
-        <div className="progress-track">
+        <div className="progress-track" style={{ marginBottom: '4px' }}>
           <div className="progress-fill" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
-      <div className="main-card" style={{ minHeight: '460px' }}>
+      <div className="main-card" style={{ flex: 1, padding: '16px 20px', justifyContent: 'space-between', overflow: 'hidden' }}>
         {lives === 0 ? (
-          <div className="results-box" style={{ justifyContent: 'center', height: '100%', marginTop: '40px' }}>
+          <div className="results-box" style={{ justifyContent: 'center', height: '100%', marginTop: '20px' }}>
             <span style={{ fontSize: '64px' }}>😢</span>
-            <h3 className="results-title" style={{ color: 'var(--accent-alert-coral)' }}>Out of Hearts!</h3>
-            <p style={{ color: 'var(--text-muted-lavender)' }}>
-              Deci says: "No worries! Let's practice some more. Try again to master this world!"
+            <h3 className="results-title" style={{ color: 'var(--accent-alert-coral)', fontSize: '26px', fontWeight: '900' }}>Out of Hearts!</h3>
+            <p style={{ color: '#ffffff', fontSize: '16px', fontWeight: '700' }}>
+              Deci says: "No worries! Let me help you practice again!"
             </p>
             <div className="results-actions">
-              <button className="btn-gold" onClick={handleRetryWorld}>🔄 Retry World</button>
-              <button className="btn-nav-outline" onClick={() => setActiveWorld(null)}>🚪 Quit World</button>
+              <button className="btn-gold" onClick={handleRetryWorld} style={{ fontSize: '16px', fontWeight: '900' }}>🔄 Retry World</button>
+              <button className="btn-nav-outline" onClick={() => setActiveWorld(null)} style={{ fontSize: '16px', fontWeight: '800' }}>🚪 Quit World</button>
             </div>
           </div>
         ) : (
-          <div className="quiz-question-box">
-            <h2 className="quiz-question-text">{currentQ.questionText}</h2>
+          <div className="quiz-question-box" style={{ gap: '10px' }}>
+            <h2 className="quiz-question-text" style={{ fontSize: '22px', fontWeight: '900', color: '#ffffff', lineHeight: '1.3' }}>{currentQ.questionText}</h2>
 
-            <div className="quiz-visual-area">
+            <div className="quiz-visual-area" style={{ height: '180px', marginBottom: '4px' }}>
               {renderVisual()}
             </div>
 
-            <div className="answer-grid">
+            <div className="answer-grid" style={{ gap: '8px' }}>
               {currentQ.options.map((opt, i) => {
                 const isSelected = selectedOption === opt;
                 const isCorrectAns = opt === currentQ.correctAnswer;
@@ -394,6 +420,7 @@ export default function PlayPhase({
                     className={btnClass}
                     onClick={(e) => handleAnswerSubmit(opt, e)}
                     disabled={answeredState !== null}
+                    style={{ fontSize: '20px', fontWeight: '900', minHeight: '56px' }}
                   >
                     {opt.toString()}
                   </button>
@@ -408,31 +435,31 @@ export default function PlayPhase({
             )}
 
             {hintsUsed > 0 && (
-              <div className="hint-drawer">
-                <span className="hint-drawer-icon">💡</span>
-                <span className="hint-drawer-text">{hintsUsed === 1 ? currentQ.hint1 : currentQ.hint2}</span>
+              <div className="hint-drawer" style={{ padding: '10px 14px' }}>
+                <span className="hint-drawer-icon" style={{ fontSize: '18px' }}>💡</span>
+                <span className="hint-drawer-text" style={{ fontSize: '15.5px', fontWeight: '800', color: '#ffffff' }}>{hintsUsed === 1 ? currentQ.hint1 : currentQ.hint2}</span>
               </div>
             )}
 
             {showExplanation && (
-              <div className="explanation-panel">
-                <div className="explanation-heading">💡 Correct Answer Explanation:</div>
-                <div className="explanation-text">{currentQ.explanation}</div>
+              <div className="explanation-panel" style={{ padding: '12px 16px' }}>
+                <div className="explanation-heading" style={{ fontSize: '15.5px', fontWeight: '900' }}>💡 Correct Answer Explanation:</div>
+                <div className="explanation-text" style={{ fontSize: '15.5px', fontWeight: '800', color: '#ffffff' }}>{currentQ.explanation}</div>
               </div>
             )}
 
-            <div className="quiz-actions">
+            <div className="quiz-actions" style={{ marginTop: '8px' }}>
               <button
                 className="btn-hint"
                 onClick={handleUseHint}
                 disabled={hintsUsed >= 2 || answeredState === 'correct'}
-                style={{ opacity: answeredState === 'correct' ? 0.3 : 1 }}
+                style={{ opacity: answeredState === 'correct' ? 0.3 : 1, fontSize: '15.5px', fontWeight: '900' }}
               >
                 💡 {hintsUsed === 0 ? 'Use Hint' : hintsUsed === 1 ? 'Show Another Hint' : 'No More Hints'}
               </button>
 
               {answeredState !== null && (
-                <button className="btn-gold" onClick={handleNextQuestion} style={{ padding: '8px 24px', fontSize: '14px' }}>
+                <button className="btn-gold" onClick={handleNextQuestion} style={{ padding: '12px 28px', fontSize: '17px', fontWeight: '900' }}>
                   {currQIdx < totalQ - 1 ? 'Next Question ➔' : 'Complete World ➔'}
                 </button>
               )}
@@ -443,3 +470,4 @@ export default function PlayPhase({
     </div>
   );
 }
+
